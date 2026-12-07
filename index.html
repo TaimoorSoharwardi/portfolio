@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taimoor Soharwardi — AI &amp; Software Solutions Portfolio</title>
+  <meta name="description" content="Portfolio of Taimoor Soharwardi: Autonomous AI Sales Systems, Smart Fleet &amp; Route Planning, Medical Wound Screening AI, and Real-Time Speech Emotion Recognition." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar & Custom Ambient Cursor -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+  <!-- Scroll Chapter Rail (Desktop Scrollytelling Spine) -->
+  <aside class="chapter-rail" id="chapterRail" aria-label="Page sections">
+    <div class="chapter-track"><div class="chapter-fill" id="chapterFill"></div></div>
+    <a href="#about" class="chapter-dot active" data-section="about" title="About"><span>01</span></a>
+    <a href="#services" class="chapter-dot" data-section="services" title="What I Do"><span>02</span></a>
+    <a href="#projects" class="chapter-dot" data-section="projects" title="Projects"><span>03</span></a>
+    <a href="#interactive-demo" class="chapter-dot" data-section="interactive-demo" title="Live Demo"><span>04</span></a>
+    <a href="#contact" class="chapter-dot" data-section="contact" title="Contact"><span>05</span></a>
+  </aside>
+
+  <!-- Subtle Studio Ambient Glow -->
+  <div class="studio-ambient" aria-hidden="true">
+    <div class="ambient-glow ambient-glow-1"></div>
+    <div class="ambient-glow ambient-glow-2"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">Taimoor<span class="accent">.</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">What I Do</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#interactive-demo" class="nav-link">Live Demo</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+923079239140" class="nav-phone" title="Call +92 3079239140">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+92 3079239140</span>
+        </a>
+        <a href="#contact" class="btn btn-accent btn-sm">Get in Touch</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#about" class="drawer-link">About</a>
+      <a href="#services" class="drawer-link">What I Do</a>
+      <a href="#projects" class="drawer-link">Projects</a>
+      <a href="#interactive-demo" class="drawer-link">Live Demo</a>
+      <a href="#contact" class="drawer-link">Contact</a>
+      <a href="tel:+923079239140" class="drawer-link drawer-phone">+92 3079239140</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero / About Personal Section (Solana Editorial Layout) -->
+    <section class="hero" id="about">
+      <div class="container hero-layout">
+        <!-- Left: Untouched Profile Image Styled Seamlessly to the Dark Mint-Teal Theme -->
+        <div class="hero-portrait-col reveal">
+          <div class="portrait-stage">
+            <div class="portrait-teal-aura" aria-hidden="true"></div>
+            <div class="portrait-frame">
+              <img
+                src="assets/profile.jpeg"
+                alt="Taimoor Soharwardi"
+                class="portrait-img"
+              />
+              <div class="portrait-theme-tint" aria-hidden="true"></div>
+              <div class="portrait-teal-beam" aria-hidden="true"></div>
+              <div class="portrait-vignette" aria-hidden="true"></div>
+            </div>
+            <div class="portrait-caption">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>AI &amp; Full-Stack Systems Builder</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Personal Introduction -->
+        <div class="hero-content-col reveal reveal-delay-1">
+          <div class="eyebrow-row">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span class="eyebrow">ABOUT PERSONAL</span>
+          </div>
+
+          <h1 class="hero-title mask-title">
+            <span class="mask-line"><span class="mask-inner">Hello, I'm Taimoor</span></span>
+            <span class="mask-line"><span class="mask-inner delay-1"><span class="accent">Soharwardi</span></span></span>
+          </h1>
+
+          <p class="hero-bio">
+            I design and build practical, modern AI software that solves real-world problems—from automated sales systems that book meetings on their own, to smart delivery route planners, medical image screening, and live voice emotion detection. Clean, reliable, and built for real people to use.
+          </p>
+
+          <!-- Handwritten Signature (matching template aesthetic) -->
+          <div class="hero-signature" aria-label="Taimoor Soharwardi signature">
+            Taimoor Soharwardi
+          </div>
+
+          <!-- Quick Direct Contact Info -->
+          <div class="hero-direct-bar">
+            <a href="tel:+923079239140" class="direct-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>+92 3079239140</span>
+            </a>
+            <a href="mailto:taimoormunawar4@gmail.com" class="direct-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>taimoormunawar4@gmail.com</span>
+            </a>
+          </div>
+
+          <!-- Social Media Circles (Instagram, Facebook, LinkedIn, GitHub) -->
+          <div class="hero-socials-row">
+            <a href="https://www.instagram.com/starindoorsports?lqvp=MWRvejk4MTA0MjV2NQ==" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Instagram" title="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://www.facebook.com/share/1A6NNLmEdh/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Facebook" title="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/taimoor-soharwardi-a8874a434" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn" title="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a href="https://github.com/TaimoorSoharwardi" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub" title="GitHub">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-accent btn-lg">
+              <span>View My Projects</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#interactive-demo" class="btn btn-outline btn-lg">
+              <span>Try Interactive Demo</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Tech / Platform Strip (Kinetic Infinite Marquee) -->
+    <section class="brand-strip" aria-label="Core Technologies">
+      <div class="marquee-viewport">
+        <div class="marquee-track" id="marqueeTrack">
+          <div class="marquee-group">
+            <div class="strip-item"><span class="strip-mark">◆</span><span>Google Gemini AI</span></div>
+            <div class="strip-item"><span class="strip-mark">◈</span><span>Claude Vision</span></div>
+            <div class="strip-item"><span class="strip-mark">▣</span><span>FastAPI &amp; Python</span></div>
+            <div class="strip-item"><span class="strip-mark">◎</span><span>OpenStreetMap</span></div>
+            <div class="strip-item"><span class="strip-mark">⬡</span><span>PyTorch &amp; TensorFlow</span></div>
+            <div class="strip-item"><span class="strip-mark">✦</span><span>Autonomous Agents</span></div>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <div class="strip-item"><span class="strip-mark">◆</span><span>Google Gemini AI</span></div>
+            <div class="strip-item"><span class="strip-mark">◈</span><span>Claude Vision</span></div>
+            <div class="strip-item"><span class="strip-mark">▣</span><span>FastAPI &amp; Python</span></div>
+            <div class="strip-item"><span class="strip-mark">◎</span><span>OpenStreetMap</span></div>
+            <div class="strip-item"><span class="strip-mark">⬡</span><span>PyTorch &amp; TensorFlow</span></div>
+            <div class="strip-item"><span class="strip-mark">✦</span><span>Autonomous Agents</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-Lit Narrative Manifesto (Word-by-Word Scroll Scrubbing) -->
+    <section class="manifesto-section" id="story-manifesto" aria-label="Engineering Philosophy">
+      <div class="container manifesto-inner">
+        <div class="eyebrow-row reveal">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span class="eyebrow">THE STORY</span>
+        </div>
+        <p class="manifesto-text" id="manifestoText">
+          Most AI stays trapped in simple chat demos. I build complete, dependable systems that find clients, guide delivery fleets, assist clinicians, and understand live human voice — designed for real people to use every day.
+        </p>
+        <svg class="story-draw-svg" viewBox="0 0 800 44" fill="none" aria-hidden="true">
+          <path class="story-draw-track" d="M 8 22 C 160 4, 280 40, 400 22 C 520 4, 640 40, 792 22" stroke="rgba(255,255,255,0.08)" stroke-width="2" stroke-linecap="round"/>
+          <path class="story-draw-path" id="storyDrawPath" d="M 8 22 C 160 4, 280 40, 400 22 C 520 4, 640 40, 792 22" stroke="#3fe0c5" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Services / What I Do (Solana 4-Card Section) -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="eyebrow">MY EXPERTISE</span>
+          <h2 class="section-title">What I <span class="accent">Do.</span></h2>
+          <div class="title-rule" aria-hidden="true"></div>
+          <p class="section-desc">
+            I turn complex artificial intelligence into clear, dependable tools that save time, reduce manual effort, and deliver measurable accuracy.
+          </p>
+        </div>
+
+        <div class="services-stage">
+          <div class="services-connector" aria-hidden="true"><div class="services-connector-fill" id="servicesConnectorFill"></div></div>
+          <div class="services-grid">
+          <article class="service-card service-card-featured tilt-card reveal reveal-clip reveal-delay-1">
+            <div class="service-icon">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/><path d="M9 17h6"/></svg>
+            </div>
+            <h3>Automated Sales Agents</h3>
+            <p>AI workflows that find qualified business leads, send personalized emails, read replies, and book meetings directly onto your calendar.</p>
+          </article>
+
+          <article class="service-card tilt-card reveal reveal-clip reveal-delay-2">
+            <div class="service-icon">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3>Smart Logistics &amp; Routing</h3>
+            <p>Camera-based truck scanning paired with custom street-map routing algorithms that pick the shortest, cleanest path for drivers.</p>
+          </article>
+
+          <article class="service-card tilt-card reveal reveal-clip reveal-delay-3">
+            <div class="service-icon">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Medical &amp; Visual AI</h3>
+            <p>High-accuracy image recognition with transparent heatmaps so non-technical specialists can clearly see what the AI spotted.</p>
+          </article>
+
+          <article class="service-card tilt-card reveal reveal-clip reveal-delay-4">
+            <div class="service-icon">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </div>
+            <h3>Voice &amp; Speech Analysis</h3>
+            <p>Real-time audio tools that filter out background noise and recognize human emotions accurately from live spoken voice.</p>
+          </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Metrics Strip -->
+    <section class="metrics-band">
+      <div class="container metrics-grid">
+        <div class="metric-item reveal">
+          <div class="metric-num"><span class="counter" data-target="4">0</span></div>
+          <div class="metric-caption">Complete End-to-End Systems</div>
+        </div>
+        <div class="metric-item reveal reveal-delay-1">
+          <div class="metric-num"><span class="counter" data-target="99.29" data-decimals="2">0</span>%</div>
+          <div class="metric-caption">Medical Wound Test Accuracy</div>
+        </div>
+        <div class="metric-item reveal reveal-delay-2">
+          <div class="metric-num"><span class="counter" data-target="95.36" data-decimals="2">0</span>%</div>
+          <div class="metric-caption">Live Voice Emotion Accuracy</div>
+        </div>
+        <div class="metric-item reveal reveal-delay-3">
+          <div class="metric-num"><span class="counter" data-target="100">0</span>%</div>
+          <div class="metric-caption">Hands-Free Sales Booking Loop</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects Section (Easy-to-Review for Non-Technical & Technical Visitors) -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="eyebrow">PORTFOLIO SHOWCASE</span>
+          <h2 class="section-title">Selected <span class="accent">Projects.</span></h2>
+          <div class="title-rule" aria-hidden="true"></div>
+          <p class="section-desc">
+            Every project below is explained in plain, straightforward terms first. Want to see the code architecture or test charts? Click <strong>Inspect Details</strong> on any card.
+          </p>
+        </div>
+
+        <!-- Clean Audience-Friendly Filters -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter Projects">
+          <button class="filter-btn active" data-filter="all">All Projects (4)</button>
+          <button class="filter-btn" data-filter="agentic">Business Automation</button>
+          <button class="filter-btn" data-filter="routing">Fleet &amp; Maps</button>
+          <button class="filter-btn" data-filter="vision">Medical &amp; Vision</button>
+          <button class="filter-btn" data-filter="audio">Voice &amp; Audio</button>
+        </div>
+
+        <!-- Sticky Split-Screen Scrollytelling Showcase -->
+        <div class="scrolly-layout" id="scrollyLayout">
+          <!-- Left Sticky Visual Stage (Syncs Automatically as You Scroll) -->
+          <aside class="scrolly-sticky-col" id="scrollyStickyCol" aria-label="Active Project Preview">
+            <div class="sticky-stage-card" id="stickyStageCard">
+              <div class="sticky-stage-top">
+                <span class="sticky-chapter-badge" id="stickyChapterBadge">CHAPTER 01 / 04</span>
+                <span class="status-tag" id="stickyStatusTag">Flagship System</span>
+              </div>
+              <div class="sticky-visual-wrap" id="stickyVisualWrap">
+                <!-- Populated & smoothly updated as user scrolls through projects -->
+              </div>
+              <h3 class="sticky-stage-title" id="stickyStageTitle">AutoVexa — Hands-Free B2B Sales Assistant</h3>
+              <p class="sticky-stage-desc" id="stickyStageDesc">
+                Finds matching business prospects, scores quality, sends human-paced emails, reads replies, and books Google Meet calls automatically.
+              </p>
+              <div class="sticky-stage-footer">
+                <button class="btn btn-accent btn-sm" id="stickyInspectBtn">Inspect Full Story</button>
+                <div class="sticky-progress-dots" id="stickyProgressDots" aria-hidden="true">
+                  <span class="sp-dot active" data-idx="0"></span>
+                  <span class="sp-dot" data-idx="1"></span>
+                  <span class="sp-dot" data-idx="2"></span>
+                  <span class="sp-dot" data-idx="3"></span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Scrollable Story Timeline -->
+          <div class="scrolly-story-col">
+            <div class="story-spine" aria-hidden="true">
+              <div class="story-spine-fill" id="storySpineFill"></div>
+            </div>
+
+            <div class="projects-grid scrolly-list" id="projectsGrid">
+              <!-- Project 1: AutoVexa -->
+              <article class="project-card story-beat tilt-card reveal reveal-3d is-active" data-category="agentic" data-project="autovexa" data-beat="0">
+            <div class="project-head">
+              <div class="project-meta">
+                <span class="project-num">01 / BUSINESS AUTOMATION</span>
+                <span class="project-badge">Flagship System</span>
+              </div>
+              <img src="assets/autovexa-emblem.png" alt="AutoVexa Logo" class="project-logo" />
+            </div>
+
+            <h3 class="project-title">AutoVexa — Hands-Free B2B Sales Assistant</h3>
+            <p class="project-plain">
+              <strong>In Simple Terms:</strong> A smart digital sales assistant that works around the clock. It finds potential business clients, scores how good a fit they are, sends natural-sounding emails, reads replies, and automatically schedules a Google Meet call on the calendar.
+            </p>
+
+            <!-- Easy 5-step Visual Flow -->
+            <div class="simple-flow" aria-label="How AutoVexa works in 5 steps">
+              <div class="flow-step"><span>1</span><small>Find Leads</small></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-step"><span>2</span><small>Score Fit</small></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-step"><span>3</span><small>Send Email</small></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-step"><span>4</span><small>Read Reply</small></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-step active"><span>5</span><small>Book Call</small></div>
+            </div>
+
+            <div class="highlight-pills">
+              <div class="pill"><strong>5-Step Loop</strong><span>Zero manual follow-up</span></div>
+              <div class="pill"><strong>Smart Pacing</strong><span>Human-like send timing</span></div>
+              <div class="pill"><strong>Auto Calendar</strong><span>Creates Google Meet link</span></div>
+            </div>
+
+            <div class="card-footer">
+              <button class="btn btn-accent btn-sm inspect-btn" data-project="autovexa">Inspect Details</button>
+              <a href="https://github.com/TaimoorSoharwardi/Wiselink-Lead-Generation-agent-" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View on GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- Project 2: Truck Scan System -->
+          <article class="project-card story-beat tilt-card reveal reveal-3d reveal-delay-1" data-category="vision routing" data-project="truck" data-beat="1">
+            <div class="project-head">
+              <div class="project-meta">
+                <span class="project-num">02 / FLEET &amp; LOGISTICS</span>
+                <span class="project-badge">Vision + Routing</span>
+              </div>
+              <span class="status-tag">Live System</span>
+            </div>
+
+            <h3 class="project-title">Truck Scan — AI Vehicle Check &amp; Route Planner</h3>
+            <p class="project-plain">
+              <strong>In Simple Terms:</strong> Dispatch staff simply snap a photo of a truck. The AI instantly reads the license plate, truck type, and cargo load, tracks delivery status, and calculates the shortest real-world driving route for the driver with a one-tap Google Maps link.
+            </p>
+
+            <!-- Easy Visual Preview -->
+            <div class="visual-preview-box">
+              <div class="preview-info">
+                <span class="preview-label">PHOTO TO FLEET RECORD</span>
+                <ul class="clean-bullets">
+                  <li>Detects vehicle type &amp; license plate</li>
+                  <li>Logs cargo load &amp; condition automatically</li>
+                  <li>Finds fastest street path between stops</li>
+                </ul>
+              </div>
+              <div class="preview-svg-wrap" aria-hidden="true">
+                <svg viewBox="0 0 180 82" class="route-svg">
+                  <path d="M16,64 L52,44 L90,50 L126,24 L164,16" fill="none" stroke="rgba(63,224,197,0.22)" stroke-width="2" stroke-dasharray="4 3"/>
+                  <path d="M16,64 L56,26 L96,30 L126,24 L164,16" fill="none" stroke="#3fe0c5" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="16" cy="64" r="5" fill="#f4f7f6"/>
+                  <circle cx="56" cy="26" r="3.5" fill="#3fe0c5"/>
+                  <circle cx="96" cy="30" r="3.5" fill="#3fe0c5"/>
+                  <circle cx="126" cy="24" r="3.5" fill="#3fe0c5"/>
+                  <circle cx="164" cy="16" r="5.5" fill="#3fe0c5"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="highlight-pills">
+              <div class="pill"><strong>Photo Scan</strong><span>Reads plate &amp; cargo</span></div>
+              <div class="pill"><strong>Smart A* Map</strong><span>Real OpenStreetMap roads</span></div>
+              <div class="pill"><strong>Driver Ready</strong><span>Direct Google Maps handoff</span></div>
+            </div>
+
+            <div class="card-footer">
+              <button class="btn btn-accent btn-sm inspect-btn" data-project="truck">Inspect Details</button>
+              <a href="https://github.com/TaimoorSoharwardi/AI-Truck-Monitoring-system" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View on GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- Project 3: Snakebite Wound ID -->
+          <article class="project-card story-beat tilt-card reveal reveal-3d" data-category="vision" data-project="snake" data-beat="2">
+            <div class="project-head">
+              <div class="project-meta">
+                <span class="project-num">03 / HEALTHCARE AI</span>
+                <span class="project-badge">Explainable Vision</span>
+              </div>
+              <span class="status-tag">99.29% Accurate</span>
+            </div>
+
+            <h3 class="project-title">Snakebite Wound Identification &amp; Risk Triage</h3>
+            <p class="project-plain">
+              <strong>In Simple Terms:</strong> When someone is bitten and the snake isn't caught, doctors need answers fast. This web tool analyzes a wound photo to help identify the likely snake species across 7 categories—and highlights the exact bite marks on the image so doctors can trust the result.
+            </p>
+
+            <div class="thumb-strip">
+              <button class="thumb-card" data-lightbox="assets/snakebite-gradcam.png" data-caption="Visual heatmaps showing the exact wound areas the AI inspected">
+                <img src="assets/snakebite-gradcam.png" alt="Snakebite heatmap preview" loading="lazy" />
+                <span>Visual Proof</span>
+              </button>
+              <button class="thumb-card" data-lightbox="assets/snakebite-ui.png" data-caption="Simple web screen used by clinicians to upload and review wound photos">
+                <img src="assets/snakebite-ui.png" alt="Snakebite web screen" loading="lazy" />
+                <span>Web App UI</span>
+              </button>
+              <button class="thumb-card" data-lightbox="assets/snakebite-cm.png" data-caption="Test results showing 140 out of 141 test wound images classified accurately">
+                <img src="assets/snakebite-cm.png" alt="Snakebite test score" loading="lazy" />
+                <span>99.29% Score</span>
+              </button>
+            </div>
+
+            <div class="highlight-pills">
+              <div class="pill"><strong>99.29%</strong><span>Verified test accuracy</span></div>
+              <div class="pill"><strong>Visual Heatmap</strong><span>Shows why AI decided</span></div>
+              <div class="pill"><strong>7 Categories</strong><span>Venomous &amp; safe species</span></div>
+            </div>
+
+            <div class="card-footer">
+              <button class="btn btn-accent btn-sm inspect-btn" data-project="snake">Inspect Details</button>
+              <button class="btn btn-outline btn-sm lightbox-trigger" data-lightbox="assets/snakebite-ui.png" data-caption="Clinical Wound Triage Web Interface">Preview Web App</button>
+            </div>
+          </article>
+
+          <!-- Project 4: Real-Time Speech Emotion Recognition -->
+          <article class="project-card story-beat tilt-card reveal reveal-3d reveal-delay-1" data-category="audio" data-project="ser" data-beat="3">
+            <div class="project-head">
+              <div class="project-meta">
+                <span class="project-num">04 / VOICE &amp; AUDIO AI</span>
+                <span class="project-badge">Live Speech</span>
+              </div>
+              <span class="status-tag">95.36% Accurate</span>
+            </div>
+
+            <h3 class="project-title">Real-Time Voice Emotion Recognition</h3>
+            <p class="project-plain">
+              <strong>In Simple Terms:</strong> A live voice system that cleans out background hum and static, listens to how something is spoken, and identifies five core emotions—anger, happiness, sadness, fear, and disgust—with high reliability for customer support or wellness tools.
+            </p>
+
+            <div class="thumb-strip">
+              <button class="thumb-card" data-lightbox="assets/ser-baseline-vs-enhanced.png" data-caption="Clear accuracy boost gained by combining 3 speech AI models with noise filtering">
+                <img src="assets/ser-baseline-vs-enhanced.png" alt="Accuracy improvement chart" loading="lazy" />
+                <span>Accuracy Gain</span>
+              </button>
+              <button class="thumb-card" data-lightbox="assets/ser-roc.png" data-caption="Reliability score (0.9937 out of 1.00) across all five spoken emotions">
+                <img src="assets/ser-roc.png" alt="Speech emotion ROC chart" loading="lazy" />
+                <span>0.9937 Score</span>
+              </button>
+              <button class="thumb-card" data-lightbox="assets/ser-cm.png" data-caption="Accuracy breakdown across 604 voice recordings">
+                <img src="assets/ser-cm.png" alt="Voice emotion confusion matrix" loading="lazy" />
+                <span>604 Samples</span>
+              </button>
+            </div>
+
+            <div class="highlight-pills">
+              <div class="pill"><strong>95.36%</strong><span>Overall accuracy</span></div>
+              <div class="pill"><strong>Noise Cleanup</strong><span>Filters room rumble</span></div>
+              <div class="pill"><strong>5 Emotions</strong><span>Live microphone ready</span></div>
+            </div>
+
+            <div class="card-footer">
+              <button class="btn btn-accent btn-sm inspect-btn" data-project="ser">Inspect Details</button>
+              <a href="https://github.com/TaimoorSoharwardi/Acted-Emotion-detection-from-the-real-time-voice-.git" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View on GitHub ↗</a>
+            </div>
+          </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Demo Section (Accessible to Everyone) -->
+    <section class="section" id="interactive-demo">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="eyebrow">TRY IT YOURSELF</span>
+          <h2 class="section-title">How It <span class="accent">Works.</span></h2>
+          <div class="title-rule" aria-hidden="true"></div>
+          <p class="section-desc">
+            See these systems in action with simple interactive previews—no technical background needed.
+          </p>
+        </div>
+
+        <div class="lab-shell reveal">
+          <div class="lab-tabs" role="tablist">
+            <button class="lab-tab active" data-lab="sdr">1. Automated Sales Flow</button>
+            <button class="lab-tab" data-lab="astar">2. Smart Route Finder</button>
+            <button class="lab-tab" data-lab="metrics">3. Verified Accuracy Scores</button>
+          </div>
+
+          <!-- Panel 1: Sales Agent Simulation -->
+          <div class="lab-panel active" id="lab-sdr">
+            <div class="lab-panel-header">
+              <div>
+                <h3>Watch a Lead Turn Into a Booked Meeting</h3>
+                <p>Press <strong>Run Demo</strong> to watch how AutoVexa handles finding, emailing, replying, and scheduling step by step.</p>
+              </div>
+              <div class="lab-controls">
+                <button class="btn btn-accent btn-sm" id="runSdrSimBtn">▶ Run Demo</button>
+                <button class="btn btn-outline btn-sm" id="resetSdrSimBtn">Reset</button>
+              </div>
+            </div>
+
+            <div class="sdr-stages" id="sdrStages">
+              <div class="sdr-stage active" data-step="0">
+                <div class="stage-num">01</div>
+                <div class="stage-name">Find Prospect</div>
+                <div class="stage-detail">Matches target company profile</div>
+              </div>
+              <div class="sdr-stage" data-step="1">
+                <div class="stage-num">02</div>
+                <div class="stage-name">Score Quality</div>
+                <div class="stage-detail">Rates 1–10 &amp; drafts angle</div>
+              </div>
+              <div class="sdr-stage" data-step="2">
+                <div class="stage-num">03</div>
+                <div class="stage-name">Send Email</div>
+                <div class="stage-detail">Natural timing, spam-safe</div>
+              </div>
+              <div class="sdr-stage" data-step="3">
+                <div class="stage-num">04</div>
+                <div class="stage-name">Check Reply</div>
+                <div class="stage-detail">Detects positive interest</div>
+              </div>
+              <div class="sdr-stage" data-step="4">
+                <div class="stage-num">05</div>
+                <div class="stage-name">Book Meeting</div>
+                <div class="stage-detail">Sends calendar + Meet link</div>
+              </div>
+            </div>
+
+            <div class="sdr-console" id="sdrConsole">
+              <div class="console-line"><span class="log-tag">[READY]</span> Press "Run Demo" to watch a complete sales cycle happen automatically.</div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Smart A* vs Standard Dijkstra -->
+          <div class="lab-panel" id="lab-astar">
+            <div class="lab-panel-header">
+              <div>
+                <h3>Smart Route Guidance vs. Blind Search</h3>
+                <p>See how our Truck Scan router (left) heads straight toward the destination instead of checking every side street (right)—finding the same optimal route in far fewer steps.</p>
+              </div>
+              <div class="lab-controls">
+                <button class="btn btn-accent btn-sm" id="runAstarBtn">▶ Compare Routes</button>
+                <button class="btn btn-outline btn-sm" id="regenGraphBtn">New Street Map</button>
+              </div>
+            </div>
+            <div class="astar-grid">
+              <div class="canvas-card">
+                <div class="canvas-card-head">
+                  <span class="badge-accent">Smart Guided Search (A*)</span>
+                  <span class="mono-stat" id="astarStats">Checked: — | Cost: —</span>
+                </div>
+                <canvas id="astarCanvas" width="460" height="270"></canvas>
+              </div>
+              <div class="canvas-card">
+                <div class="canvas-card-head">
+                  <span class="badge-soft">Standard Blind Search (Dijkstra)</span>
+                  <span class="mono-stat" id="dijkstraStats">Checked: — | Cost: —</span>
+                </div>
+                <canvas id="dijkstraCanvas" width="460" height="270"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Verified Category Accuracy -->
+          <div class="lab-panel" id="lab-metrics">
+            <div class="lab-panel-header">
+              <div>
+                <h3>Real Accuracy Across Every Category</h3>
+                <p>Switch between our Medical Wound AI (7 classes) and Voice Emotion AI (5 emotions) to inspect real test scores.</p>
+              </div>
+              <div class="lab-controls">
+                <button class="btn btn-accent btn-sm benchmark-switch active" data-dataset="snake">Snakebite AI (7 Classes)</button>
+                <button class="btn btn-outline btn-sm benchmark-switch" data-dataset="ser">Voice Emotion (5 Classes)</button>
+              </div>
+            </div>
+            <div class="benchmark-bars" id="benchmarkBars">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Social Media Section -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="contact-shell reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <div class="section-header centered">
+            <span class="eyebrow">GET IN TOUCH</span>
+            <h2 class="section-title">Let's Connect &amp; <span class="accent">Collaborate.</span></h2>
+            <div class="title-rule" aria-hidden="true"></div>
+            <p class="section-desc">
+              Looking to build custom AI software, automate business workflows, or hire an applied AI engineer? Reach out directly by phone, email, or social media.
+            </p>
+          </div>
+
+          <!-- Primary Direct Contact Cards -->
+          <div class="contact-cards-grid">
+            <div class="contact-box">
+              <div class="contact-box-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-box-label">Phone / WhatsApp</div>
+              <a href="tel:+923079239140" class="contact-box-value">+92 3079239140</a>
+              <div class="contact-box-actions">
+                <a href="tel:+923079239140" class="btn btn-accent btn-sm">Call Now</a>
+                <a href="https://wa.me/923079239140" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">WhatsApp</a>
+                <button class="btn btn-outline btn-sm copy-btn" data-copy="+92 3079239140">Copy</button>
+              </div>
+            </div>
+
+            <div class="contact-box">
+              <div class="contact-box-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div class="contact-box-label">Direct Email</div>
+              <a href="mailto:taimoormunawar4@gmail.com" class="contact-box-value">taimoormunawar4@gmail.com</a>
+              <div class="contact-box-actions">
+                <a href="mailto:taimoormunawar4@gmail.com" class="btn btn-accent btn-sm">Send Email</a>
+                <button class="btn btn-outline btn-sm copy-btn" data-copy="taimoormunawar4@gmail.com">Copy Email</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Media Handles -->
+          <div class="social-handles-wrap">
+            <span class="handles-heading">CONNECT ON SOCIAL MEDIA</span>
+            <div class="social-handles-grid">
+              <a href="https://www.instagram.com/starindoorsports?lqvp=MWRvejk4MTA0MjV2NQ==" target="_blank" rel="noopener noreferrer" class="handle-card">
+                <span class="handle-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </span>
+                <span class="handle-text">
+                  <strong>Instagram</strong>
+                  <small>@starindoorsports</small>
+                </span>
+                <span class="handle-arrow">↗</span>
+              </a>
+
+              <a href="https://www.facebook.com/share/1A6NNLmEdh/" target="_blank" rel="noopener noreferrer" class="handle-card">
+                <span class="handle-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                </span>
+                <span class="handle-text">
+                  <strong>Facebook</strong>
+                  <small>Connect on Facebook</small>
+                </span>
+                <span class="handle-arrow">↗</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/taimoor-soharwardi-a8874a434" target="_blank" rel="noopener noreferrer" class="handle-card">
+                <span class="handle-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </span>
+                <span class="handle-text">
+                  <strong>LinkedIn</strong>
+                  <small>Taimoor Soharwardi</small>
+                </span>
+                <span class="handle-arrow">↗</span>
+              </a>
+
+              <a href="https://github.com/TaimoorSoharwardi" target="_blank" rel="noopener noreferrer" class="handle-card">
+                <span class="handle-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+                </span>
+                <span class="handle-text">
+                  <strong>GitHub</strong>
+                  <small>Code Repositories</small>
+                </span>
+                <span class="handle-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">© 2026 <strong>Taimoor Soharwardi</strong> · +92 3079239140</div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/starindoorsports?lqvp=MWRvejk4MTA0MjV2NQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/share/1A6NNLmEdh/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.linkedin.com/in/taimoor-soharwardi-a8874a434" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/TaimoorSoharwardi" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Deep-Dive Project Modal (for both Non-Technical & Technical Reviewers) -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      <div class="modal-header" id="modalHeader"></div>
+      <div class="modal-tabs" id="modalTabs">
+        <button class="modal-tab active" data-mtab="overview">Simple Overview</button>
+        <button class="modal-tab" data-mtab="metrics">Results &amp; Numbers</button>
+        <button class="modal-tab" data-mtab="gallery">Visual Proof</button>
+        <button class="modal-tab" data-mtab="files">Technical Modules</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox-backdrop" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
