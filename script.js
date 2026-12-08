@@ -191,6 +191,8 @@ function initScrollEffects() {
   const navbar = document.getElementById('navbar');
   const chapterFill = document.getElementById('chapterFill');
   const chapterDots = document.querySelectorAll('.chapter-dot');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const drawerLinks = document.querySelectorAll('.drawer-link[href^="#"]');
   const sections = ['about', 'services', 'projects', 'interactive-demo', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
@@ -202,14 +204,20 @@ function initScrollEffects() {
     if (chapterFill) chapterFill.style.height = `${pct}%`;
     if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 24);
 
-    if (sections.length && chapterDots.length) {
-      const marker = window.scrollY + window.innerHeight * 0.42;
+    if (sections.length) {
+      const marker = window.scrollY + window.innerHeight * 0.38;
       let activeId = sections[0].id;
       sections.forEach((sec) => {
         if (sec.offsetTop <= marker) activeId = sec.id;
       });
       chapterDots.forEach((dot) => {
         dot.classList.toggle('active', dot.dataset.section === activeId);
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+      });
+      drawerLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
       });
     }
   };
@@ -291,9 +299,9 @@ function initManifestoScrollytelling() {
 
     if (manifestoEl && words.length) {
       const rect = manifestoEl.getBoundingClientRect();
-      // Progress goes 0 -> 1 as manifesto moves from 85% down viewport to 28% from top
-      const startY = vh * 0.86;
-      const endY = vh * 0.25;
+      // Progress goes 0 -> 1 as manifesto moves across the viewport
+      const startY = vh * 0.88;
+      const endY = window.innerWidth <= 768 ? vh * 0.44 : vh * 0.25;
       const rawProgress = (startY - rect.top) / (startY - endY);
       const progress = Math.min(1, Math.max(0, rawProgress));
       const litCount = Math.floor(progress * words.length);
@@ -382,7 +390,7 @@ function initScrollytellingProjects() {
       status: '99.29% Accuracy',
       title: 'Snakebite Wound Identification & Risk Triage',
       desc: 'Analyzes wound photos across 7 categories and highlights exact bite evidence via Grad-CAM heatmaps so clinicians can verify fast.',
-      visual: `<img src="assets/snakebite-gradcam.png" alt="Snakebite Grad-CAM Heatmap Evidence" class="sticky-visual-img" />`
+      visual: `<img src="assets/snakebite-gradcam.png" alt="Snakebite Grad-CAM Heatmap Evidence" decoding="async" class="sticky-visual-img" />`
     },
     {
       id: 'ser',
@@ -390,7 +398,7 @@ function initScrollytellingProjects() {
       status: '95.36% Accuracy',
       title: 'Real-Time Voice Emotion Recognition',
       desc: 'Filters background rumble and fuses three speech AI models to recognize 5 emotions reliably from live spoken audio.',
-      visual: `<img src="assets/ser-roc.png" alt="Speech Emotion ROC Accuracy Curves" class="sticky-visual-img" />`
+      visual: `<img src="assets/ser-roc.png" alt="Speech Emotion ROC Accuracy Curves" decoding="async" class="sticky-visual-img" />`
     }
   ];
 
@@ -451,6 +459,7 @@ function initScrollytellingProjects() {
   setChapter(0);
   window.addEventListener('scroll', updateStoryScroll, { passive: true });
   window.addEventListener('resize', updateStoryScroll, { passive: true });
+  window.addEventListener('portfolio:filterchange', updateStoryScroll);
 }
 
 /* --------------------------------------------------------------------------
@@ -470,14 +479,20 @@ function initCinematicScrollAndTilt() {
     const scrubOnScroll = () => {
       const y = window.scrollY;
       if (portraitStage) {
-        const heroShift = Math.min(36, y * 0.07);
-        const heroScale = Math.max(0.95, 1 - y * 0.00012);
-        portraitStage.style.transform = `translate3d(0, ${heroShift}px, 0) scale(${heroScale})`;
+        if (window.innerWidth > 980) {
+          const heroShift = Math.min(36, y * 0.07);
+          const heroScale = Math.max(0.95, 1 - y * 0.00012);
+          portraitStage.style.transform = `translate3d(0, ${heroShift}px, 0) scale(${heroScale})`;
+        } else {
+          portraitStage.style.transform = '';
+        }
       }
       if (glow1) glow1.style.transform = `translate3d(0, ${y * 0.06}px, 0)`;
       if (glow2) glow2.style.transform = `translate3d(0, ${-y * 0.05}px, 0)`;
       ticking = false;
     };
+
+    window.addEventListener('resize', scrubOnScroll, { passive: true });
 
     window.addEventListener(
       'scroll',
@@ -593,6 +608,7 @@ function initProjectFilters() {
         card.classList.toggle('hidden', !show);
         if (show) card.classList.add('visible');
       });
+      window.dispatchEvent(new CustomEvent('portfolio:filterchange'));
     });
   });
 
@@ -708,14 +724,25 @@ function initAstarLab() {
   const dijkstraStats = document.getElementById('dijkstraStats');
   if (!astarCanvas || !dijkstraCanvas) return;
 
+  const LOGICAL_W = 460;
+  const LOGICAL_H = 270;
   let graph = null;
   let animTimer = null;
+
+  function configureCanvasDpi(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return ctx;
+  }
 
   function buildStreetGraph() {
     const cols = 10;
     const rows = 6;
-    const w = astarCanvas.width;
-    const h = astarCanvas.height;
+    const w = LOGICAL_W;
+    const h = LOGICAL_H;
     const padX = 36;
     const padY = 30;
     const stepX = (w - padX * 2) / (cols - 1);
@@ -807,9 +834,9 @@ function initAstarLab() {
   }
 
   function drawGraph(canvas, visitedSlice, showPath, path, accentColor) {
-    const ctx = canvas.getContext('2d');
+    const ctx = configureCanvasDpi(canvas);
     const { nodes, adj, start, goal } = graph;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
 
     ctx.strokeStyle = 'rgba(180, 192, 189, 0.16)';
     ctx.lineWidth = 1.2;
@@ -983,6 +1010,8 @@ function openProjectModal(projectId) {
   });
 
   renderModalBody();
+  const dialog = modal.querySelector('.modal-dialog');
+  if (dialog) dialog.scrollTop = 0;
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -992,6 +1021,8 @@ function renderModalBody() {
   const body = document.getElementById('modalBody');
   const proj = currentModalProject;
   if (!body || !proj) return;
+  const dialog = document.querySelector('#projectModal .modal-dialog');
+  if (dialog) dialog.scrollTop = 0;
 
   if (currentModalTab === 'overview') {
     body.innerHTML = `
@@ -1036,7 +1067,7 @@ function renderModalBody() {
             .map(
               (g) => `
             <figure class="modal-img-card" data-lightbox="${escapeHtml(g.src)}" data-caption="${escapeHtml(g.caption)}">
-              <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.caption)}" />
+              <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.caption)}" decoding="async" />
               <figcaption>${escapeHtml(g.caption)}</figcaption>
             </figure>`
             )
@@ -1156,13 +1187,38 @@ function initCopyAndMobileNav() {
   });
 
   if (menuBtn && drawer) {
-    menuBtn.addEventListener('click', () => {
+    const closeDrawer = () => {
+      drawer.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    };
+
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       const open = drawer.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(open));
     });
+
     drawer.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => drawer.classList.remove('open'));
+      a.addEventListener('click', closeDrawer);
     });
+
+    document.addEventListener('click', (e) => {
+      if (drawer.classList.contains('open') && !drawer.contains(e.target) && !menuBtn.contains(e.target)) {
+        closeDrawer();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        closeDrawer();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 860 && drawer.classList.contains('open')) {
+        closeDrawer();
+      }
+    }, { passive: true });
   }
 }
 

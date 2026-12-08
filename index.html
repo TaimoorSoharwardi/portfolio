@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#060808" />
   <title>Taimoor Soharwardi — AI &amp; Software Solutions Portfolio</title>
   <meta name="description" content="Portfolio of Taimoor Soharwardi: Autonomous AI Sales Systems, Smart Fleet &amp; Route Planning, Medical Wound Screening AI, and Real-Time Speech Emotion Recognition." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Taimoor Soharwardi — AI &amp; Software Solutions Portfolio" />
+  <meta property="og:description" content="Autonomous AI Sales Systems, Smart Fleet &amp; Route Planning, Medical Wound Screening AI, and Real-Time Voice Emotion Recognition." />
+  <meta property="og:image" content="assets/profile.jpeg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060808'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%233fe0c5'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -59,7 +65,7 @@
       </div>
     </div>
 
-    <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
       <a href="#about" class="drawer-link">About</a>
       <a href="#services" class="drawer-link">What I Do</a>
       <a href="#projects" class="drawer-link">Projects</a>
@@ -81,6 +87,10 @@
               <img
                 src="assets/profile.jpeg"
                 alt="Taimoor Soharwardi"
+                width="1200"
+                height="1600"
+                decoding="async"
+                fetchpriority="high"
                 class="portrait-img"
               />
               <div class="portrait-theme-tint" aria-hidden="true"></div>
@@ -333,7 +343,7 @@
                 <span class="project-num">01 / BUSINESS AUTOMATION</span>
                 <span class="project-badge">Flagship System</span>
               </div>
-              <img src="assets/autovexa-emblem.png" alt="AutoVexa Logo" class="project-logo" />
+              <img src="assets/autovexa-emblem.png" alt="AutoVexa Logo" width="465" height="415" loading="lazy" decoding="async" class="project-logo" />
             </div>
 
             <h3 class="project-title">AutoVexa — Hands-Free B2B Sales Assistant</h3>
@@ -433,15 +443,15 @@
 
             <div class="thumb-strip">
               <button class="thumb-card" data-lightbox="assets/snakebite-gradcam.png" data-caption="Visual heatmaps showing the exact wound areas the AI inspected">
-                <img src="assets/snakebite-gradcam.png" alt="Snakebite heatmap preview" loading="lazy" />
+                <img src="assets/snakebite-gradcam.png" alt="Snakebite heatmap preview" loading="lazy" decoding="async" />
                 <span>Visual Proof</span>
               </button>
               <button class="thumb-card" data-lightbox="assets/snakebite-ui.png" data-caption="Simple web screen used by clinicians to upload and review wound photos">
-                <img src="assets/snakebite-ui.png" alt="Snakebite web screen" loading="lazy" />
+                <img src="assets/snakebite-ui.png" alt="Snakebite web screen" loading="lazy" decoding="async" />
                 <span>Web App UI</span>
               </button>
               <button class="thumb-card" data-lightbox="assets/snakebite-cm.png" data-caption="Test results showing 140 out of 141 test wound images classified accurately">
-                <img src="assets/snakebite-cm.png" alt="Snakebite test score" loading="lazy" />
+                <img src="assets/snakebite-cm.png" alt="Snakebite test score" loading="lazy" decoding="async" />
                 <span>99.29% Score</span>
               </button>
             </div>
@@ -475,15 +485,15 @@
 
             <div class="thumb-strip">
               <button class="thumb-card" data-lightbox="assets/ser-baseline-vs-enhanced.png" data-caption="Clear accuracy boost gained by combining 3 speech AI models with noise filtering">
-                <img src="assets/ser-baseline-vs-enhanced.png" alt="Accuracy improvement chart" loading="lazy" />
+                <img src="assets/ser-baseline-vs-enhanced.png" alt="Accuracy improvement chart" loading="lazy" decoding="async" />
                 <span>Accuracy Gain</span>
               </button>
               <button class="thumb-card" data-lightbox="assets/ser-roc.png" data-caption="Reliability score (0.9937 out of 1.00) across all five spoken emotions">
-                <img src="assets/ser-roc.png" alt="Speech emotion ROC chart" loading="lazy" />
+                <img src="assets/ser-roc.png" alt="Speech emotion ROC chart" loading="lazy" decoding="async" />
                 <span>0.9937 Score</span>
               </button>
               <button class="thumb-card" data-lightbox="assets/ser-cm.png" data-caption="Accuracy breakdown across 604 voice recordings">
-                <img src="assets/ser-cm.png" alt="Voice emotion confusion matrix" loading="lazy" />
+                <img src="assets/ser-cm.png" alt="Voice emotion confusion matrix" loading="lazy" decoding="async" />
                 <span>604 Samples</span>
               </button>
             </div>

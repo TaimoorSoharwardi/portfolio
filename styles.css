@@ -41,7 +41,7 @@ html {
   scroll-behavior: smooth;
   background: var(--bg);
   color: var(--text);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -49,8 +49,12 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
 }
 
 a {
@@ -246,8 +250,21 @@ code {
 .reveal.visible {
   opacity: 1;
   transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
-  clip-path: inset(0 0 0 0 round 16px);
+  clip-path: none;
   filter: blur(0);
+}
+
+.reveal.reveal-clip.visible {
+  clip-path: inset(0 0 0 0 round var(--radius-md));
+}
+
+.tilt-card.visible {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.45s ease;
+  transition-delay: 0s;
 }
 
 .reveal-delay-1 { transition-delay: 0.1s; }
@@ -381,6 +398,7 @@ code {
   font-weight: 500;
   color: var(--text-2);
   position: relative;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -395,11 +413,13 @@ code {
   transition: width 0.25s ease;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.active {
   color: var(--text);
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link.active::after {
   width: 100%;
 }
 
@@ -407,6 +427,7 @@ code {
   display: flex;
   align-items: center;
   gap: 0.9rem;
+  flex-shrink: 0;
 }
 
 .nav-phone {
@@ -420,6 +441,7 @@ code {
   border-radius: 999px;
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.02);
+  white-space: nowrap;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -469,7 +491,8 @@ code {
   color: var(--text-2);
 }
 
-.drawer-link:hover {
+.drawer-link:hover,
+.drawer-link.active {
   background: rgba(63, 224, 197, 0.08);
   color: var(--text);
 }
@@ -549,6 +572,11 @@ code {
 }
 
 /* Portrait Stage — Styled Seamlessly Into Dark Theme Without Altering Image */
+.hero-portrait-col,
+.hero-content-col {
+  min-width: 0;
+}
+
 .hero-portrait-col {
   display: flex;
   justify-content: center;
@@ -1166,6 +1194,7 @@ code {
 .scrolly-sticky-col {
   position: sticky;
   top: 96px;
+  min-width: 0;
 }
 
 .sticky-stage-card {
@@ -1282,6 +1311,7 @@ code {
 .scrolly-story-col {
   position: relative;
   padding-left: 2.1rem;
+  min-width: 0;
 }
 
 .story-spine {
@@ -1314,9 +1344,10 @@ code {
 }
 
 .story-beat.reveal.visible {
-  opacity: 0.68;
+  opacity: 0.82;
 }
 
+.story-beat.reveal.visible:hover,
 .story-beat.reveal.visible.is-active,
 .scrolly-layout.is-filtered .story-beat.reveal.visible {
   opacity: 1;
@@ -1357,6 +1388,7 @@ code {
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
+  min-width: 0;
 }
 
 .project-card:hover {
@@ -1786,6 +1818,7 @@ code {
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 1rem;
+  min-width: 0;
 }
 
 .canvas-card-head {
@@ -1933,7 +1966,7 @@ code {
 
 .contact-box-value {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: clamp(0.98rem, 3.8vw, 1.25rem);
   font-weight: 700;
   color: var(--text);
   word-break: break-word;
@@ -2086,6 +2119,10 @@ code {
   padding: 2rem;
   position: relative;
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+}
+
+.modal-header {
+  padding-right: 2.75rem;
 }
 
 .modal-close,
@@ -2242,11 +2279,30 @@ code {
 /* --------------------------------------------------------------------------
    Responsive Breakpoints
    -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .nav-phone {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 1.35rem;
+  }
+}
+
 @media (max-width: 980px) {
+  .hero {
+    padding: 2.5rem 0 3.5rem;
+  }
+
   .hero-layout {
     grid-template-columns: 1fr;
-    gap: 2.75rem;
+    gap: 2.1rem;
     text-align: center;
+  }
+
+  .portrait-stage {
+    width: min(300px, 72vw);
+    transform: none !important;
   }
 
   .hero-bio {
@@ -2304,12 +2360,16 @@ code {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .sdr-stage:last-child {
+    grid-column: 1 / -1;
+  }
+
   .social-handles-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .nav-links,
   .nav-phone {
     display: none;
@@ -2324,29 +2384,126 @@ code {
     display: flex;
     align-items: center;
   }
+}
 
+@media (max-width: 720px) {
   .hero {
-    padding: 2.75rem 0 3.5rem;
+    padding: 1.5rem 0 2.75rem;
+  }
+
+  .hero-layout {
+    gap: 1.5rem;
+  }
+
+  .portrait-stage {
+    width: min(240px, 64vw);
+  }
+
+  .portrait-frame {
+    aspect-ratio: 4 / 4.35;
+    border-radius: 22px;
+  }
+
+  .portrait-caption {
+    font-size: 0.72rem;
+    padding: 0.36rem 0.78rem;
+    margin-top: -15px;
+    white-space: nowrap;
+  }
+
+  .eyebrow-row {
+    margin-bottom: 0.65rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.9rem, 8.2vw, 2.55rem);
+    margin-bottom: 0.9rem;
+  }
+
+  .hero-bio {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-signature {
+    font-size: 1.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-direct-bar {
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .direct-chip {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.78rem;
+  }
+
+  .hero-socials-row {
+    margin-bottom: 1.35rem;
   }
 
   .section {
-    padding: 3.75rem 0;
+    padding: 3.25rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
   }
 
   .manifesto-section {
-    padding: 3.5rem 0 2.5rem;
+    padding: 2.75rem 0 2rem;
+  }
+
+  .manifesto-text {
+    font-size: clamp(1.32rem, 5.2vw, 1.8rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-bar,
+  .lab-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-bar::-webkit-scrollbar,
+  .lab-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn,
+  .lab-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .services-grid,
-  .metrics-grid,
   .social-handles-grid,
   .modal-grid-2,
   .modal-gallery {
     grid-template-columns: 1fr;
   }
 
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .metric-item {
+    padding: 1.15rem 0.85rem;
+  }
+
+  .metric-num {
+    font-size: 1.75rem;
+  }
+
   .project-card {
     padding: 1.35rem;
+    gap: 1rem;
   }
 
   .lab-panel {
@@ -2354,21 +2511,71 @@ code {
   }
 
   .simple-flow {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.45rem;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.3rem;
+    padding: 0.75rem 0.55rem;
+  }
+
+  .flow-arrow {
+    display: none;
+  }
+
+  .flow-step {
+    min-width: 0;
+  }
+
+  .flow-step small {
+    font-size: 0.68rem;
+    line-height: 1.2;
   }
 
   .visual-preview-box {
     grid-template-columns: 1fr;
   }
 
-  .highlight-pills {
-    grid-template-columns: 1fr;
+  .thumb-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
   }
 
-  .sdr-stages {
-    grid-template-columns: 1fr;
+  .thumb-card img {
+    height: 68px;
+  }
+
+  .thumb-card span {
+    font-size: 0.69rem;
+    padding: 0.34rem 0.4rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .highlight-pills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .pill {
+    padding: 0.5rem 0.55rem;
+  }
+
+  .pill strong {
+    font-size: 0.84rem;
+  }
+
+  .pill span {
+    font-size: 0.69rem;
+    line-height: 1.25;
+  }
+
+  .card-footer .btn {
+    flex: 1 1 140px;
+    min-height: 42px;
+  }
+
+  .canvas-card-head {
+    flex-wrap: wrap;
   }
 
   .contact-shell {
@@ -2379,6 +2586,15 @@ code {
     padding: 1.35rem;
     max-height: 90dvh;
   }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 480px) {
@@ -2387,16 +2603,61 @@ code {
     width: calc(100% - 1.5rem);
   }
 
-  .portrait-stage {
-    width: min(320px, 100%);
+  .nav-actions {
+    gap: 0.55rem;
   }
 
-  .thumb-strip {
+  .nav-actions .btn-sm {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .portrait-stage {
+    width: min(210px, 60vw);
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .simple-flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem 0.35rem;
+  }
+
+  .highlight-pills {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .highlight-pills .pill:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .sdr-stages {
     grid-template-columns: 1fr;
   }
 
-  .thumb-card img {
-    height: 120px;
+  .sdr-stage:last-child {
+    grid-column: auto;
+  }
+
+  .contact-box-actions .btn {
+    min-height: 40px;
+  }
+
+  .modal-backdrop {
+    padding: 0.65rem;
+    align-items: flex-end;
+  }
+
+  .modal-dialog {
+    border-radius: 20px 20px 14px 14px;
+    padding: 1.25rem;
   }
 
   .toast {
